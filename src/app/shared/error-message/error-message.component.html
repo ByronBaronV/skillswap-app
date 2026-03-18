@@ -1,0 +1,17 @@
+<!--
+  We only show the error box when there is a non-empty message.
+  *ngIf hides the whole div when message is empty.
+-->
+<div
+  *ngIf="message"
+  style="
+    border: 1px solid red;
+    background-color: #ffe5e5;
+    color: #b00000;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+  "
+>
+  {{ message }}
+</div>

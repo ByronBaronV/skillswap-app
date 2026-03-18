@@ -1,0 +1,51 @@
+<!-- src/app/features/reviews/review-form/review-form.component.html -->
+
+<h2>Leave a Review</h2>
+
+<div *ngIf="isLoading">
+  <p>Loading job...</p>
+</div>
+
+<div *ngIf="!isLoading">
+  <form (ngSubmit)="onSubmit()" style="max-width: 600px;">
+    <!-- Error box at the top of the form -->
+    <app-error-message [message]="errorMessage"></app-error-message>
+
+    <p *ngIf="successMessage" style="color: green; margin-bottom: 12px;">
+      {{ successMessage }}
+    </p>
+
+    <div style="margin-bottom: 12px;">
+      <label><strong>target_id</strong></label>
+      <br />
+      <!-- Read-only display of target_id -->
+      <input
+        type="text"
+        name="target_id"
+        [value]="target_id"
+        disabled
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="rating"><strong>Rating (1-5)</strong></label>
+      <br />
+      <input
+        id="rating"
+        type="number"
+        name="rating"
+        [(ngModel)]="rating"
+        min="1"
+        max="5"
+        step="1"
+        required
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      />
+    </div>
+
+    <button type="submit" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #007bff; color: white; cursor: pointer;">
+      Submit Review
+    </button>
+  </form>
+</div>

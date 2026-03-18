@@ -1,0 +1,52 @@
+<!-- src/app/features/jobs/job-edit/job-edit.component.html -->
+
+<h2>Edit Job</h2>
+
+<div *ngIf="isLoading">
+  <p>Loading job...</p>
+</div>
+
+<div *ngIf="!isLoading">
+  <form (ngSubmit)="onSubmit()" style="max-width: 600px;">
+    <!-- Error box at the top of the form -->
+    <app-error-message [message]="errorMessage"></app-error-message>
+
+    <div style="margin-bottom: 12px;">
+      <label for="title"><strong>Title</strong></label>
+      <br />
+      <input id="title" type="text" name="title" [(ngModel)]="title" required style="width: 100%; padding: 8px; box-sizing: border-box;" />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="description"><strong>Description</strong></label>
+      <br />
+      <textarea id="description" name="description" [(ngModel)]="description" rows="4" required style="width: 100%; padding: 8px; box-sizing: border-box;"></textarea>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="budget"><strong>Budget</strong></label>
+      <br />
+      <input id="budget" type="number" name="budget" [(ngModel)]="budget" required style="width: 100%; padding: 8px; box-sizing: border-box;" />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="category"><strong>Category</strong></label>
+      <br />
+      <input id="category" type="text" name="category" [(ngModel)]="category" required style="width: 100%; padding: 8px; box-sizing: border-box;" />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="status"><strong>Status</strong></label>
+      <br />
+      <select id="status" name="status" [(ngModel)]="status" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+        <option value="open">Open</option>
+        <option value="in_progress">In progress</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+
+    <button type="submit" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #007bff; color: white; cursor: pointer;">
+      Save Changes
+    </button>
+  </form>
+</div>

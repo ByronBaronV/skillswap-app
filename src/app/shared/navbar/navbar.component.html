@@ -1,0 +1,92 @@
+
+<style>
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #222;
+    color: #ffffff;
+    padding: 10px 16px;
+  }
+
+  .navbar-left,
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .navbar a:hover {
+    text-decoration: underline;
+  }
+
+  .navbar button {
+    background-color: #ff5555;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .navbar button:hover {
+    background-color: #ff3333;
+  }
+
+  .navbar-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-right: 16px;
+  }
+</style>
+
+<!--
+  This is the main navbar container.
+  It has a left side for the logo and always-visible links,
+  and a right side for links that depend on login state.
+-->
+<nav class="navbar">
+  <!-- Left side: app name and public links -->
+  <div class="navbar-left">
+    <!-- Simple app title/logo text -->
+    <span class="navbar-title">SkillSwap</span>
+
+    <!-- Link to the home page, always visible -->
+    <a routerLink="/">Home</a>
+
+    <!-- Link to browse jobs, always visible -->
+    <a routerLink="/jobs">Browse Jobs</a>
+  </div>
+
+  <!-- Right side: links that depend on whether the user is logged in -->
+  <div class="navbar-right">
+    <!--
+      These links are only shown when the user IS logged in.
+      We call isLoggedIn() from the component to decide.
+    -->
+    <ng-container *ngIf="isLoggedIn(); else loggedOutLinks">
+      <a routerLink="/profile">My Profile</a>
+
+      <a routerLink="/jobs/create">Post a Job</a>
+
+      <a routerLink="/jobs/my-postings">My Postings</a>
+
+      <a routerLink="/proposals/my-bids">My Bids</a>
+
+      <button type="button" (click)="logout()">Logout</button>
+    </ng-container>
+
+    <ng-template #loggedOutLinks>
+      <a routerLink="/login">Login</a>
+
+      <a routerLink="/register">Register</a>
+    </ng-template>
+  </div>
+</nav>

@@ -1,0 +1,26 @@
+<p *ngIf="errorMessage" style="color: red; margin-bottom: 12px;">{{ errorMessage }}</p>
+
+<!-- Show content only when we have user data -->
+<div *ngIf="user">
+  <h2>My Profile</h2>
+
+  <div style="border: 1px solid #ccc; border-radius: 4px; padding: 16px; max-width: 500px;">
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Bio:</strong> {{ user.bio || '—' }}</p>
+    <p><strong>Skills:</strong> {{ getSkillsDisplay(user.skills) || '—' }}</p>
+    <p><strong>Rating (avg):</strong> {{ user.rating_avg != null ? user.rating_avg : '—' }}</p>
+    <p><strong>Completed jobs:</strong> {{ user.completed_jobs != null ? user.completed_jobs : '0' }}</p>
+  </div>
+
+  <div style="margin-top: 16px;">
+    <button type="button" (click)="logout()" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #dc3545; color: white; cursor: pointer;">
+      Logout
+    </button>
+  </div>
+</div>
+
+<!-- Show a simple loading message while user data is not yet loaded and no error -->
+<div *ngIf="!user && !errorMessage">
+  <p>Loading your profile...</p>
+</div>

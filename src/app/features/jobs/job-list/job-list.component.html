@@ -1,0 +1,76 @@
+
+<h2>Browse Jobs</h2>
+<p *ngIf="errorMessage" style="color: red; margin-bottom: 12px;">{{ errorMessage }}</p>
+
+<div style="border: 1px solid #ccc; border-radius: 4px; padding: 16px; margin-bottom: 20px; max-width: 500px;">
+  <h3 style="margin-top: 0;">Search</h3>
+
+  <div style="margin-bottom: 12px;">
+    <label for="category">Category</label>
+    <br />
+    <input
+      id="category"
+      type="text"
+      [(ngModel)]="category"
+      placeholder="e.g. Design, Programming"
+      style="width: 100%; padding: 8px; box-sizing: border-box;"
+    />
+  </div>
+
+  <div style="margin-bottom: 12px;">
+    <label for="status">Status</label>
+    <br />
+    <select
+      id="status"
+      [(ngModel)]="status"
+      style="width: 100%; padding: 8px; box-sizing: border-box;"
+    >
+      <option value="open">Open</option>
+      <option value="in_progress">In progress</option>
+      <option value="completed">Completed</option>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 12px;">
+    <label for="minBudget">Min budget</label>
+    <br />
+    <input
+      id="minBudget"
+      type="number"
+      [(ngModel)]="minBudget"
+      placeholder="e.g. 100"
+      min="0"
+      style="width: 100%; padding: 8px; box-sizing: border-box;"
+    />
+  </div>
+
+  <button type="button" (click)="searchJobs()" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #007bff; color: white; cursor: pointer;">
+    Search
+  </button>
+</div>
+
+<!-- List of jobs -->
+<div *ngIf="jobs.length === 0 && !errorMessage">
+  <p>No jobs found.</p>
+</div>
+
+<div *ngIf="jobs.length > 0">
+  <h3>Results ({{ jobs.length }})</h3>
+
+  <div
+    *ngFor="let job of jobs"
+    style="border: 1px solid #ccc; border-radius: 4px; padding: 12px; margin-bottom: 12px; max-width: 600px;"
+  >
+    <p style="margin: 0 0 4px 0;"><strong>{{ job.title }}</strong></p>
+    <p style="margin: 0 0 4px 0;">Category: {{ job.category || '—' }}</p>
+    <p style="margin: 0 0 4px 0;">Budget: {{ job.budget | currency }}</p>
+    <p style="margin: 0 0 8px 0;">Status: {{ job.status || '—' }}</p>
+    <button
+      type="button"
+      (click)="viewDetails(job.id)"
+      style="padding: 6px 10px; border-radius: 4px; border: none; background-color: #007bff; color: white; cursor: pointer;"
+    >
+      View Details
+    </button>
+  </div>
+</div>

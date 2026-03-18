@@ -1,0 +1,50 @@
+<div>
+  <h1>Welcome to SkillSwap</h1>
+
+  <p>
+    SkillSwap is a simple freelance marketplace where clients post jobs and freelancers submit proposals.
+  </p>
+
+  <p *ngIf="errorMessage" style="color: red; margin-top: 8px;">
+    {{ errorMessage }}
+  </p>
+
+  <div style="margin-top: 16px; display: flex; gap: 16px; flex-wrap: wrap;">
+    <div style="border: 1px solid #ccc; border-radius: 4px; padding: 12px; min-width: 180px;">
+      <h3>Total Users</h3>
+      <p>{{ stats.total_users }}</p>
+    </div>
+
+    <div style="border: 1px solid #ccc; border-radius: 4px; padding: 12px; min-width: 180px;">
+      <h3>Active Jobs</h3>
+      <p>{{ stats.active_jobs }}</p>
+    </div>
+
+    <div style="border: 1px solid #ccc; border-radius: 4px; padding: 12px; min-width: 180px;">
+      <h3>Total Value Moved</h3>
+      <p>{{ stats.total_value_moved | currency }}</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+    <button type="button" (click)="goToJobs()">Browse Jobs</button>
+
+    <button
+      type="button"
+      *ngIf="!isLoggedIn()"
+      (click)="goToRegister()"
+      style="background-color: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;"
+    >
+      Register
+    </button>
+
+    <button
+      type="button"
+      *ngIf="!isLoggedIn()"
+      (click)="goToLogin()"
+      style="background-color: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;"
+    >
+      Login
+    </button>
+  </div>
+</div>

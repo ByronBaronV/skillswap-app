@@ -1,0 +1,19 @@
+<!-- src/app/features/reviews/user-reviews/user-reviews.component.html -->
+
+<h2>User Reviews</h2>
+
+<p *ngIf="errorMessage" style="color: red; margin-bottom: 12px;">
+  {{ errorMessage }}
+</p>
+
+<div *ngIf="reviews.length === 0 && !errorMessage">
+  <p>No reviews found.</p>
+</div>
+
+<div *ngIf="reviews.length > 0">
+  <div *ngFor="let r of reviews" style="border: 1px solid #ccc; border-radius: 4px; padding: 12px; margin-bottom: 12px; max-width: 800px;">
+    <p style="margin: 0 0 4px 0;"><strong>Reviewer:</strong> {{ getReviewerName(r) }}</p>
+    <p style="margin: 0 0 4px 0;"><strong>Rating:</strong> {{ r.rating }}</p>
+    <p style="margin: 0 0 0 0;"><strong>Comment:</strong> {{ getCommentText(r) || '—' }}</p>
+  </div>
+</div>

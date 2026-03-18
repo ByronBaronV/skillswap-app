@@ -1,0 +1,108 @@
+<app-error-message [message]="errorMessage"></app-error-message>
+
+<div
+  *ngIf="successMessage"
+  style="
+    border: 1px solid #28a745;
+    background-color: #e6ffed;
+    color: #155724;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+  "
+>
+  {{ successMessage }}
+</div>
+
+<div style="max-width: 500px; margin: 0 auto;">
+  <!-- Page title -->
+  <h2>Register</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <div style="margin-bottom: 12px;">
+      <label for="name">Name</label>
+      <br />
+      <input
+        id="name"
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        required
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="username">Username</label>
+      <br />
+      <input
+        id="username"
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        required
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="email">Email</label>
+      <br />
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="password">Password</label>
+      <br />
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="bio">Bio</label>
+      <br />
+      <textarea
+        id="bio"
+        name="bio"
+        [(ngModel)]="bio"
+        rows="3"
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      ></textarea>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="skills">Skills (comma-separated)</label>
+      <br />
+      <input
+        id="skills"
+        type="text"
+        name="skills"
+        [(ngModel)]="skillsText"
+        placeholder="e.g. JavaScript, Angular, Design"
+        style="width: 100%; padding: 8px; box-sizing: border-box;"
+      />
+    </div>
+
+    <button type="submit" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #28a745; color: white; cursor: pointer;">
+      Register
+    </button>
+  </form>
+
+  <p style="margin-top: 12px;">
+    Already have an account?
+    <a routerLink="/login">Login here</a>.
+  </p>
+</div>

@@ -1,0 +1,123 @@
+<!-- Show error if something failed -->
+<p *ngIf="errorMessage" style="color: red; margin-bottom: 12px;">
+  {{ errorMessage }}
+</p>
+
+<p *ngIf="successMessage" style="color: green; margin-bottom: 12px;">
+  {{ successMessage }}
+</p>
+
+<div *ngIf="!job && !errorMessage">
+  <p>Loading job...</p>
+</div>
+
+<div *ngIf="job">
+  <h2>{{ job.title }}</h2>
+
+  <div style="border: 1px solid #ccc; border-radius: 4px; padding: 16px; margin-bottom: 16px; max-width: 800px;">
+    <p><strong>Description:</strong> {{ job.description }}</p>
+    <p><strong>Budget:</strong> {{ job.budget | currency }}</p>
+    <p><strong>Category:</strong> {{ job.category || '—' }}</p>
+    <p><strong>Status:</strong> {{ job.status || '—' }}</p>
+    <p><strong>Owner:</strong> {{ getOwnerName() }}</p>
+  </div>
+
+  <div *ngIf="isOwner()">
+    <div style="margin-bottom: 16px;">
+      <!-- Edit Job button for owner -->
+      <button type="button" (click)="goToEdit()" style="margin-right: 12px; padding: 8px 12px; border-radius: 4px; border: none; background-color: #007bff; color: white; cursor: pointer;">
+        Edit Job
+      </button>
+
+      <button type="button" (click)="goToJobProposals()" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #28a745; color: white; cursor: pointer;">
+        View Proposals
+      </button>
+    </div>
+
+    <div *ngIf="showProposals">
+      <h3>Proposals</h3>
+
+      <div *ngIf="proposals.length === 0">
+        <p>No proposals found.</p>
+      </div>
+
+      <div *ngFor="let p of proposals" style="border: 1px solid #ccc; border-radius: 4px; padding: 12px; margin-bottom: 12px;">
+        <p><strong>Freelancer:</strong> {{ getFreelancerName(p) }}</p>
+        <p><strong>Price:</strong> {{ p.price }}</p>
+        <p><strong>Cover Letter:</strong> {{ p.cover_letter || '—' }}</p>
+
+        <button
+          type="button"
+          (click)="acceptProposal(getProposalId(p))"
+          style="padding: 6px 10px; border-radius: 4px; border: none; background-color: #28a745; color: white; cursor: pointer;"
+        >
+          Accept
+        </button>
+      </div>
+    </div>
+
+    <!-- Mark as completed button when job is in_progress -->
+    <div *ngIf="job.status === 'in_progress'" style="margin-top: 16px;">
+      <button type="button" (click)="markAsCompleted()" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #ffc107; color: #000; cursor: pointer;">
+        Mark as Completed
+      </button>
+    </div>
+
+    <!-- Leave a review when job is completed -->
+    <div *ngIf="job.status === 'completed'" style="margin-top: 16px;">
+      <button type="button" (click)="goToLeaveReview()" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #17a2b8; color: white; cursor: pointer;">
+        Leave a Review
+      </button>
+    </div>
+  </div>
+
+  <!-- Non-owner actions -->
+  <div *ngIf="!isOwner()">
+    <!-- Show proposal form when job is open -->
+    <div *ngIf="job.status === 'open'" style="margin-bottom: 16px;">
+      <h3>Submit a Proposal</h3>
+
+      <form (ngSubmit)="onSubmitProposal()">
+        <!-- Error box at the top of the form -->
+        <app-error-message [message]="errorMessage"></app-error-message>
+
+        <div style="margin-bottom: 12px;">
+          <label for="price"><strong>Price</strong></label>
+          <br />
+          <input
+            id="price"
+            type="number"
+            name="price"
+            [(ngModel)]="price"
+            required
+            style="width: 100%; padding: 8px; box-sizing: border-box;"
+          />
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label for="coverLetter"><strong>Cover Letter</strong></label>
+          <br />
+          <textarea
+            id="coverLetter"
+            name="coverLetter"
+            [(ngModel)]="coverLetter"
+            required
+            rows="4"
+            style="width: 100%; padding: 8px; box-sizing: border-box;"
+          ></textarea>
+        </div>
+
+        <button type="submit" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #007bff; color: white; cursor: pointer;">
+          Submit Proposal
+        </button>
+      </form>
+    </div>
+
+    <!-- Leave review when completed -->
+    <div *ngIf="job.status === 'completed'" style="margin-top: 16px;">
+      <button type="button" (click)="goToLeaveReview()" style="padding: 8px 12px; border-radius: 4px; border: none; background-color: #17a2b8; color: white; cursor: pointer;">
+        Leave a Review
+      </button>
+    </div>
+  </div>
+</div>

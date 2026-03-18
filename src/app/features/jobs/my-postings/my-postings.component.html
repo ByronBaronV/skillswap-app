@@ -1,0 +1,28 @@
+<!-- src/app/features/jobs/my-postings/my-postings.component.html -->
+
+<h2>My Postings</h2>
+
+<p *ngIf="errorMessage" style="color: red; margin-bottom: 12px;">
+  {{ errorMessage }}
+</p>
+
+<div *ngIf="jobs.length === 0 && !errorMessage">
+  <p>No jobs found.</p>
+</div>
+
+<div *ngIf="jobs.length > 0">
+  <div *ngFor="let job of jobs" style="border: 1px solid #ccc; border-radius: 4px; padding: 12px; margin-bottom: 12px; max-width: 700px;">
+    <p style="margin: 0 0 4px 0;"><strong>{{ job.title }}</strong></p>
+    <p style="margin: 0 0 4px 0;">Category: {{ job.category || '—' }}</p>
+    <p style="margin: 0 0 4px 0;">Budget: {{ job.budget | currency }}</p>
+    <p style="margin: 0 0 8px 0;">Status: {{ job.status || '—' }}</p>
+
+    <button type="button" (click)="viewJob(job.id)" style="margin-right: 12px; padding: 6px 10px; border-radius: 4px; border: none; background-color: #007bff; color: white; cursor: pointer;">
+      View
+    </button>
+
+    <button type="button" (click)="editJob(job.id)" style="padding: 6px 10px; border-radius: 4px; border: none; background-color: #28a745; color: white; cursor: pointer;">
+      Edit
+    </button>
+  </div>
+</div>
